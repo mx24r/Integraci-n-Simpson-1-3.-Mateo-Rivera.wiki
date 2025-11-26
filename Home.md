@@ -63,7 +63,7 @@ La función recibe 3 parámetros:
 
 ---
 
-## Funcionamiento Paso a Paso
+# Funcionamiento Paso a Paso
 
 Vamos a analizar cómo funciona la función con un ejemplo.
 ## Llamada de ejemplo
