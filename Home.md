@@ -66,14 +66,14 @@ La función recibe 3 parámetros:
 ## Funcionamiento Paso a Paso
 
 Vamos a analizar cómo funciona la función con un ejemplo.
-# Llamada de ejemplo
+## Llamada de ejemplo
 ```scala
 val resultado = integracion(x => -x*x + 8*x - 12, 3, 5)
 ```
 
 ---
 
-# Paso 1: Recepción de parámetros
+## Paso 1: Recepción de parámetros
 ```scala
 f = x => -x*x + 8*x - 12  // La función a integrar  
 a = 3                      // Límite inferior  
@@ -81,14 +81,14 @@ b = 5                      // Límite superior
 ```
 ---
 
-# Paso 2: Cálculo del punto medio
+## Paso 2: Cálculo del punto medio
 ```scala
 val xBarra = (a + b) / 2.0  
 // xBarra = (3 + 5) / 2.0 = 4.0  
 ```
 ---
 
-# Paso 3: Evaluación de la función en tres puntos
+## Paso 3: Evaluación de la función en tres puntos
 ```scala
 f(a) = f(3) = -(3)² + 8(3) - 12 = 3  
 f(xBarra) = f(4) = -(4)² + 8(4) - 12 = 4  
@@ -96,7 +96,7 @@ f(b) = f(5) = -(5)² + 8(5) - 12 = 3
 ```
 ---
 
-# Paso 4: Aplicación de la fórmula de Simpson
+## Paso 4: Aplicación de la fórmula de Simpson
 ```scala
 (b - a) * (f(a) + 4 * f(xBarra) + f(b)) / 6.0  
 = (5 - 3) * (3 + 4 * 4 + 3) / 6.0  
@@ -108,7 +108,7 @@ f(b) = f(5) = -(5)² + 8(5) - 12 = 3
 
 ---
 
-# Paso 5: Retorno del resultado
+## Paso 5: Retorno del resultado
 ```scala
 return 7.333333...
 ```
