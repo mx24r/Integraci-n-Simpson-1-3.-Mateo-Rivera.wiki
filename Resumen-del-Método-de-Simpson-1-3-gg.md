@@ -1,191 +1,104 @@
-# 📘 **Análisis de la Función `integracion`**
+El método de Simpson 1/3 es una técnica numérica para aproximar integrales definidas. Forma parte de las fórmulas de Newton–Cotes, desarrolladas entre los siglos XVII–XVIII para aproximar integrales usando polinomios.
 
 ---
 
-## 🔢 **Código de la Función**
+# 🧑‍🔬 Breve Historia
 
-```scala
-def integracion(f: Double => Double, a: Double, b: Double): Double = {
-  val xBarra = (a + b) / 2.0
-  (b - a) * (f(a) + 4 * f(xBarra) + f(b)) / 6.0
-}
-```
+El método lleva el nombre de Thomas Simpson (1710–1761), aunque versiones previas ya habían sido descritas por Isaac Newton.  
+Simpson lo popularizó al mostrar que una integral puede aproximarse reemplazando la función con una parábola (polinomio de grado 2) que pasa por tres puntos:
 
-# Características de la Función
+- El inicio del intervalo: a
+- El punto medio:  
+  m = (a + b) / 2
+- El final del intervalo: b
 
-## 1. Es una Función de Orden Superior (Higher Order Function)
+El método se llama “1/3” porque en la fórmula original aparece el factor:
 
-**¿Qué significa?**  
-Una función de orden superior es aquella que:
+(b - a) / 3
 
-- Recibe una o más funciones como parámetros, **o**
-- Devuelve una función como resultado
+La regla clásica se escribía como:
 
-**En nuestro caso:**  
-La función `integracion` recibe `f` como parámetro, donde `f` es una función.  
-Esto convierte a `integracion` en una **función de orden superior**.
+h / 3 * [ f(x0) + 4 f(x1) + f(x2) ]
 
----
+donde h = (b - a) / 2.
 
-## 2. Es una Función con Nombre
+Si reemplazamos h:
 
-- **Nombre:** `integracion`
-- Se declara con la palabra clave `def`
-- Puede ser reutilizada en cualquier parte del código
-- Es parte del paradigma de **programación funcional declarativa**
-
-## 3. Parámetros que Recibe
-
-La función recibe 3 parámetros:
-
-| Parámetro | Tipo | Descripción | Ejemplo |
-|---|---:|---|---|
-| `f` | `Double => Double` | Función a integrar | `f = (x: Double) => x * x` |
-| `a` | `Double` | Límite inferior de integración | `a = 3.0` |
-| `b` | `Double` | Límite superior de integración | `b = 5.0` |
-
-### Detalle del parámetro `f`:
-
-- **Tipo:** `Double => Double`  
-- **Significado:** Es una función que toma un `Double` como entrada y devuelve un `Double`.  
-- **Ejemplo:** `f = (x: Double) => x * x` representa la función \(f(x) = x^2\).
+h / 3  
+= (b - a) / 2 / 3  
+= (b - a) / 6
 
 ---
 
-## 4. Tipo de Dato que Devuelve
+# ¿Para qué sirve?
 
-- **Tipo de retorno:** `Double`  
-- **Significado:** El resultado de la aproximación de la integral (valor numérico).  
-- **Ejemplo:** Si calculamos \(\int_{3}^{5} (-x^{2} + 8x - 12)\,dx\), devuelve `7.333333...`.
+Sirve para aproximar el valor del área bajo una curva entre dos puntos a y b cuando resolver la integral de forma exacta es difícil o imposible.
 
 ---
 
-# Funcionamiento Paso a Paso
+# 🌟 Idea Intuitiva
 
-Vamos a analizar cómo funciona la función con un ejemplo.
-## Llamada de ejemplo
-```scala
-val resultado = integracion(x => -x*x + 8*x - 12, 3, 5)
-```
+Simpson aproxima el área bajo la curva usando parábolas en lugar de líneas rectas.  
+Esto mejora la precisión porque las parábolas se ajustan mejor a la forma de funciones curvas.
 
 ---
 
-## Paso 1: Recepción de parámetros
-```scala
-f = x => -x*x + 8*x - 12  // La función a integrar  
-a = 3                      // Límite inferior  
-b = 5                      // Límite superior  
-```
----
+# 🧮 Paso a Paso del Método
 
-## Paso 2: Cálculo del punto medio
-```scala
-val xBarra = (a + b) / 2.0  
-// xBarra = (3 + 5) / 2.0 = 4.0  
-```
----
+## Paso 1: Identificar los límites
+- a: límite inferior  
+- b: límite superior  
 
-## Paso 3: Evaluación de la función en tres puntos
-```scala
-f(a) = f(3) = -(3)² + 8(3) - 12 = 3  
-f(xBarra) = f(4) = -(4)² + 8(4) - 12 = 4  
-f(b) = f(5) = -(5)² + 8(5) - 12 = 3  
-```
----
+## Paso 2: Calcular el punto medio
+x̄ = (a + b) / 2
 
-## Paso 4: Aplicación de la fórmula de Simpson
-```scala
-(b - a) * (f(a) + 4 * f(xBarra) + f(b)) / 6.0  
-= (5 - 3) * (3 + 4 * 4 + 3) / 6.0  
-= 2 * (3 + 16 + 3) / 6.0  
-= 2 * 22 / 6.0  
-= 44 / 6.0  
-= 7.333333...  
-```
+## Paso 3: Evaluar la función en tres puntos
+- f(a): valor en el límite inferior  
+- f(x̄): valor en el punto medio  
+- f(b): valor en el límite superior  
+
+## Paso 4: Aplicar la fórmula de Simpson 1/3
+Integral aproximada = (b - a) * ( f(a) + 4 f(x̄) + f(b) ) / 6
 
 ---
 
-## Paso 5: Retorno del resultado
-```scala
-return 7.333333...
-```
-# Ventajas de este Diseño
+# 📊 Ejemplo Numérico Completo
 
-## 1. Reutilización
+Calcular:
 
-La misma función `integracion` puede calcular la integral de cualquier función:
-```scala
-// Diferentes funciones, misma función integracion  
-integracion(x => x * x, 0, 2)           // ∫₀² x²dx  
-integracion(x => Math.exp(x), 0, 1)     // ∫₀¹ eˣdx  
-integracion(x => 1/(1+x*x), 0, 1)       // ∫₀¹ 1/(1+x²)dx  
-```
----
-
-## 2. Abstracción
-
-No necesitamos saber los detalles de la función `f`, solo que recibe un `Double` y devuelve un `Double`.
+Integral entre 3 y 5 de la función:  
+f(x) = -x² + 8x - 12
 
 ---
 
-## 3. Composición
+## Paso 1: Identificar límites
+- a = 3  
+- b = 5
 
-Podemos crear funciones más complejas combinando otras:
-```scala
-val g = (x: Double) => x * x  
-val h = (x: Double) => 2 * x  
-val f = (x: Double) => g(x) + h(x)  // f(x) = x² + 2x  
+## Paso 2: Calcular punto medio
+x̄ = (3 + 5) / 2 = 4
 
-integracion(f, 0, 1)
-```
+## Paso 3: Evaluar la función
 
----
+Función:  
+f(x) = -x² + 8x - 12
 
-## 4. Inmutabilidad
+Valores:
 
-Todos los valores son inmutables (`val`), lo que hace el código más seguro y predecible.
+- f(3) = -(3)² + 8·3 - 12 = 3
+- f(4) = -(4)² + 8·4 - 12 = 4
+- f(5) = -(5)² + 8·5 - 12 = 3
 
-# Cálculo de Errores
+## Paso 4: Aplicar la fórmula
 
-Para evaluar la precisión del método, calculamos el error:
-```scala
-def calcularError(valorEsperado: Double, valorObtenido: Double): Double = {  
-  Math.abs(valorEsperado - valorObtenido)  
-}
-```
+I = (5 - 3) * ( 3 + 4·4 + 3 ) / 6
 
----
+I = 2 * ( 3 + 16 + 3 ) / 6
 
-## Uso
-```scala
-val esperado = 7.33  
-val obtenido = 7.333333  
-val error = calcularError(esperado, obtenido)  
-// Error: 0.003333... 
-```
+I = 2 * 22 / 6
 
-# Conceptos de Programación Funcional Aplicados
+I = 44 / 6
 
-## 1. Funciones de Orden Superior
-
-integracion recibe una función como parámetro.
+I = 7.333...
 
 ---
-
-## 2. Inmutabilidad
-
-Todas las variables son **val** (no pueden cambiar).
-
----
-
-## 3. Expresiones vs Declaraciones
-
-Todo es una expresión que devuelve un valor.
-
----
-
-## 4. Sin Efectos Secundarios
-
-- La función no modifica ningún estado externo.  
-- Solo depende de sus parámetros.  
-- Siempre devuelve el mismo resultado para los mismos parámetros.
