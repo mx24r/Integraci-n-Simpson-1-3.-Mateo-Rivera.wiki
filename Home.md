@@ -112,3 +112,38 @@ f(b) = f(5) = -(5)² + 8(5) - 12 = 3
 ```scala
 return 7.333333...
 ```
+# Ventajas de este Diseño
+
+## 1. Reutilización
+
+La misma función `integracion` puede calcular la integral de cualquier función:
+```scala
+// Diferentes funciones, misma función integracion  
+integracion(x => x * x, 0, 2)           // ∫₀² x²dx  
+integracion(x => Math.exp(x), 0, 1)     // ∫₀¹ eˣdx  
+integracion(x => 1/(1+x*x), 0, 1)       // ∫₀¹ 1/(1+x²)dx  
+```
+---
+
+## 2. Abstracción
+
+No necesitamos saber los detalles de la función `f`, solo que recibe un `Double` y devuelve un `Double`.
+
+---
+
+## 3. Composición
+
+Podemos crear funciones más complejas combinando otras:
+```scala
+val g = (x: Double) => x * x  
+val h = (x: Double) => 2 * x  
+val f = (x: Double) => g(x) + h(x)  // f(x) = x² + 2x  
+
+integracion(f, 0, 1)
+```
+
+---
+
+## 4. Inmutabilidad
+
+Todos los valores son inmutables (`val`), lo que hace el código más seguro y predecible.
