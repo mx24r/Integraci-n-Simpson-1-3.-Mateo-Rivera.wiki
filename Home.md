@@ -147,3 +147,48 @@ integracion(f, 0, 1)
 ## 4. Inmutabilidad
 
 Todos los valores son inmutables (`val`), lo que hace el código más seguro y predecible.
+
+# Cálculo de Errores
+
+Para evaluar la precisión del método, calculamos el error:
+```scala
+def calcularError(valorEsperado: Double, valorObtenido: Double): Double = {  
+  Math.abs(valorEsperado - valorObtenido)  
+}
+```
+
+---
+
+## Uso
+```scala
+val esperado = 7.33  
+val obtenido = 7.333333  
+val error = calcularError(esperado, obtenido)  
+// Error: 0.003333... 
+```
+
+# Conceptos de Programación Funcional Aplicados
+
+## 1. Funciones de Orden Superior
+
+integracion recibe una función como parámetro.
+
+---
+
+## 2. Inmutabilidad
+
+Todas las variables son **val** (no pueden cambiar).
+
+---
+
+## 3. Expresiones vs Declaraciones
+
+Todo es una expresión que devuelve un valor.
+
+---
+
+## 4. Sin Efectos Secundarios
+
+- La función no modifica ningún estado externo.  
+- Solo depende de sus parámetros.  
+- Siempre devuelve el mismo resultado para los mismos parámetros.
